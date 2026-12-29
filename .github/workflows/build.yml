@@ -30,3 +30,5 @@ jobs:
           gh release create "v${{ github.run_number }}" BallBuddy.apk --title "Ball Buddy build ${{ github.run_number }}" --notes "Debug APK"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          perl -0pi -e 's/\s*<service\s+android:name="\.LockScreenService".*?<\/service>//s' BallBuddy/app/src/main/AndroidManifest.xml
